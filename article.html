@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Abdelrahman Mokbel | Threat Intel Blogs</title>
+  <meta name="description" content="Research on threat intelligence, infrastructure and defensive security by Abdelrahman Mokbel.">
+  <meta name="author" content="Abdelrahman Mokbel">
+  <meta name="theme-color" content="#F7F7F4">
+  <link rel="canonical" href="https://mokbel0.github.io/threat-intel-blogs/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?rev=signature-m">
+  <link rel="stylesheet" href="styles.css?rev=theme-aware-figures-20261226">
+  
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Threat Intel Blogs">
+  <meta property="og:title" content="Research — Abdelrahman Mokbel">
+  <meta property="og:description" content="Research on threat intelligence, SOC practice and defensive security.">
+  <meta property="og:url" content="https://mokbel0.github.io/threat-intel-blogs/article.html">
+  <meta property="og:image" content="https://mokbel0.github.io/threat-intel-blogs/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abdelrahman Mokbel — Threat Intel Blogs. Evidence before attribution.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research — Abdelrahman Mokbel">
+  <meta name="twitter:description" content="Research on threat intelligence, SOC practice and defensive security.">
+  <meta name="twitter:image" content="https://mokbel0.github.io/threat-intel-blogs/assets/og-card.png">
+
+  <script>
+    (function () {
+      var preference = null;
+      try { preference = localStorage.getItem("mokbel-mono-signal-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", preference === "night" ? "night" : "light");
+    })();
+  </script>
+</head>
+<body class="is-reading">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript">This research site uses JavaScript to display its articles. Enable JavaScript to read them.</p></noscript>
+
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Mokbel — Threat Intel Blogs, home">
+        <img class="brand-mark" src="assets/favicon.svg?rev=signature-m" width="40" height="40" alt="">
+        <span class="brand-word" data-site="lastName">Mokbel</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-pub" data-site="publication">Threat Intel Blogs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#notes">Research</a>
+        <a href="index.html#analyst" class="nav-hide">About</a>
+        <a href="index.html#contact" class="nav-hide">Contact</a>
+        <button id="theme-btn" class="mono-theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch appearance">
+          <svg class="toggle-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.1 15.7A8.5 8.5 0 0 1 8.3 3.9 8.5 8.5 0 1 0 20.1 15.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="toggle-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M19.07 4.93l-1.56 1.56M6.49 17.51l-1.56 1.56"/></g></svg>
+          <span class="theme-label">Dark mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap article-layout">
+      <aside class="article-rail" aria-label="Note navigation">
+        <a class="back-link" href="index.html#notes"><span class="back-arrow" aria-hidden="true">←</span><span>All research</span></a>
+        <div class="rail-block">
+          <span class="rail-label">Filed under</span>
+          <span class="rail-value" id="rail-series">Research</span>
+          <span class="rail-value rail-muted" id="rail-date"></span>
+        </div>
+        <nav class="toc" aria-labelledby="toc-label">
+          <span class="rail-label" id="toc-label">In this note</span>
+          <ol id="toc-list"></ol>
+        </nav>
+      </aside>
+
+      <article class="article" id="article-body-wrap">
+        <header class="article-header">
+          <p class="article-kicker"><span class="eyebrow-dot" aria-hidden="true"></span><span id="a-series">Research</span></p>
+          <h1 id="a-title">Research article</h1>
+          <p class="lede" id="a-lede"></p>
+          <div class="meta-row" id="a-meta"></div>
+          <details class="toc-mobile">
+            <summary>In this note <span aria-hidden="true">↓</span></summary>
+            <ol id="toc-mobile-list"></ol>
+          </details>
+        </header>
+
+        <div id="article-body" class="article-body"></div>
+
+        <footer class="article-footer">
+          <div class="author-card">
+            <img src="assets/favicon.svg?rev=signature-m" width="56" height="56" alt="">
+            <div>
+              <p class="author-label">Filed by</p>
+              <p class="author-name" data-site="name">Abdelrahman Mokbel</p>
+              <p class="author-bio">SOC analyst in training, documenting the craft of Blue Team work and evidence-led threat intelligence.</p>
+              <div class="author-links">
+                <a data-link="linkedin" href="https://www.linkedin.com/in/abdelrahman-mokbel1" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a data-link="github" href="https://github.com/mokbel0" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+          <a class="back-bottom" href="index.html#notes"><span aria-hidden="true">←</span> Back to all research</a>
+        </footer>
+      </article>
+    </div>
+
+    <section class="contact-band compact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="band-kicker">CONTACT / COLLABORATION</p>
+          <h2 class="band-title" id="contact-title">Continue the conversation.</h2>
+        </div>
+        <div class="contact-copy">
+          <p>Feedback, corrections and collaboration are welcome. The quickest way to reach me is on LinkedIn.</p>
+          <div class="contact-links">
+            <a class="contact-link" data-link="linkedin" href="https://www.linkedin.com/in/abdelrahman-mokbel1" target="_blank" rel="noopener"><span>LinkedIn</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+            <a class="contact-link" data-link="github" href="https://github.com/mokbel0" target="_blank" rel="noopener"><span>GitHub</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg?rev=signature-m" width="32" height="32" alt="">
+        <span class="footer-word" data-site="lastName">Mokbel</span>
+        <span class="footer-pub" data-site="publication">Threat Intel Blogs</span>
+      </div>
+      <p class="footer-motto">Evidence before attribution.</p>
+      <p class="footer-note">© <span data-year>2026</span> Abdelrahman Mokbel. Written from research, labs and public sources.</p>
+    </div>
+  </footer>
+
+  <script src="site-config.js"></script>
+  <script src="articles.js?rev=apt29-editorial-20261226"></script>
+  <script src="site.js?rev=mono-signal-switch-m"></script>
+  <script>
+    // Defensive cleanup for article metadata created by older cached scripts.
+    (function () {
+      var meta = document.getElementById("a-meta");
+      if (!meta) return;
+      function removeReadingTime() {
+        meta.querySelectorAll(".meta-item").forEach(function (item) {
+          var label = item.querySelector(".meta-key");
+          if (label && /^reading\s*time$/i.test(label.textContent.trim())) item.remove();
+        });
+      }
+      removeReadingTime();
+      new MutationObserver(removeReadingTime).observe(meta, { childList: true });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById("theme-btn");
+      if (!button) return;
+      var key = "mokbel-mono-signal-theme";
+      function render() {
+        var dark = root.getAttribute("data-theme") === "night";
+        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("aria-pressed", String(dark));
+        var label = button.querySelector(".theme-label");
+        if (label) label.textContent = dark ? "Light mode" : "Dark mode";
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", dark ? "#171C1D" : "#F7F7F4");
+      }
+      button.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "night" ? "light" : "night";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
