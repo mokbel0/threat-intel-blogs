@@ -22,7 +22,7 @@ window.ARTICLES = [
     <span class="case-tag">Attribution &amp; naming note</span>
     <span class="case-id">Vendor tracking boundaries</span>
   </div>
-  <p>Threat-actor naming conventions vary across vendors. <code>APT29</code> (MITRE group), <code>Midnight Blizzard</code> (Microsoft tracking for APT29-linked activity), <code>Storm-2945</code> (Microsoft operational sub-cluster of Midnight Blizzard), <code>Storm-2372</code> (separate cluster used for behavioral comparison), and <code>UNC2452</code> (FireEye cluster for SolarWinds) should not be treated as universally interchangeable.</p>
+  <p>Threat-actor naming conventions vary across vendors. <code>APT29</code> (MITRE group), <code>Midnight Blizzard</code> (Microsoft tracking for APT29-linked activity), <code>Storm-2945</code> (Microsoft operational sub-cluster of Midnight Blizzard), <code>Storm-2372</code> (Microsoft initial-access sub-cluster of Midnight Blizzard, separately tracked from Storm-2945; <a href="https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/" target="_blank" rel="noopener">Microsoft assessment, updated July 31, 2026</a>), and <code>UNC2452</code> (FireEye cluster for SolarWinds) should not be treated as universally interchangeable.</p>
   <p>This investigation preserves each vendor's original designation and distinguishes direct attribution from behavioral overlap, clustering, and analytical assessment.</p>
 </div>
 
@@ -67,7 +67,7 @@ window.ARTICLES = [
   <li><strong>Feb–Apr 2024 — Cloud access &amp; CISA ED 24-02:</strong> Joint advisories (AA24-057A) reported password spraying against system and inactive accounts, token abuse, and residential proxies. In April 2024, CISA issued Emergency Directive 24-02 following Midnight Blizzard's compromise of Microsoft corporate email accounts and exfiltration of federal correspondence.</li>
   <li><strong>Oct 2024 — Signed RDP files:</strong> Microsoft Threat Intelligence reported a Midnight Blizzard spear-phishing campaign beginning October 22, 2024 targeting thousands of individuals across more than 100 organizations using <code>.rdp</code> configuration files signed with a Let's Encrypt certificate.</li>
   <li><strong>Aug 2025 — Watering-hole campaign:</strong> Amazon reported disrupting an operation it attributed to APT29 that injected JavaScript into legitimate sites to redirect roughly 10% of visitors to fake Cloudflare pages (<code>findcloudflare[.]com</code>, <code>cloudflare[.]redirectpartners[.]com</code>) aiming to capture Microsoft device-code authorizations. <a href="https://aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29" target="_blank" rel="noopener">[AWS Security report]</a></li>
-  <li><strong>May–Oct 2026 — CaptiveCrunch (<code>Storm-2945</code>):</strong> Microsoft tracks <code>Storm-2945</code> as an operational sub-cluster of Midnight Blizzard, based on distinctive technical and operational overlaps, including similarities to <code>Storm-2372</code>, a separately tracked Midnight Blizzard sub-cluster. Microsoft directly attributes the CaptiveCrunch campaign to <code>Storm-2945</code>. Activity began in early May 2026 and resumed on September 29, 2026. The campaign targeted travelers through compromised hospitality captive portals, using traffic manipulation, ClickFix techniques, Entra ID device-code and OAuth phishing, and malware delivery. Microsoft also assesses that the actor used AI tools to support a significant portion of its operations. <a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">[Microsoft report]</a></li>
+  <li><strong>May–Oct 2026 — CaptiveCrunch (<code>Storm-2945</code>):</strong> Microsoft tracks <code>Storm-2945</code> as an operational sub-cluster of Midnight Blizzard, based on distinctive technical and operational overlaps, including similarities to <code>Storm-2372</code>, a distinct Midnight Blizzard sub-cluster focused on initial access, as assessed by Microsoft on July 31, 2026. Microsoft directly attributes the CaptiveCrunch campaign to <code>Storm-2945</code>. Activity began in early May 2026 and resumed on September 29, 2026. The campaign targeted travelers through compromised hospitality captive portals, using traffic manipulation, ClickFix techniques, Entra ID device-code and OAuth phishing, and malware delivery. Microsoft identified two principal Windows malware components: <code>CornFlake</code>, a Go-based remote access trojan (RAT) that maintains persistent access and collects host data, and <code>ChocoShell</code>, a PowerShell infostealer that targets credentials, browser sessions and cloud tokens. Their roles illustrate the campaign's combination of endpoint access and identity theft. Microsoft also assesses that the actor used AI tools to support a significant portion of its operations. <a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">[Microsoft report]</a></li>
   <li><strong>Aug–Sep 2026 activity — Poisoned Source (reported Nov 4, 2026):</strong> On November 4, 2026, Sekoia assessed with moderate-to-high confidence that APT29 compromised websites and lookalike domains to fingerprint visitors and deliver mobile exploit chains. The activity included abuse of the Plerdy SEO tracking script between August 27 and September 3, 2026. Attribution was based on traces matching a 2025 APT29 watering-hole operation found on a compromised website, together with victimology and infrastructure overlaps. The reported iOS exploit chains targeted devices running iOS 16.7 and iOS 18.5. The Android chain targeted Chrome versions 139–145 excluding Chrome 143, with version-specific applicability described in the original research. The Android payload was identified as <code>AndroSnitch</code>, and Sekoia linked the iOS exploit framework to <code>DarkSword</code>. These were n-day exploit chains, meaning the vulnerabilities had already been publicly known and addressed in newer software versions. <a href="https://sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">[Sekoia report]</a></li>
 </ol>
 
@@ -83,20 +83,27 @@ window.ARTICLES = [
       </tr>
     </thead>
     <tbody>
-      <tr><td>Phishing / Spearphishing Attachment &amp; Link</td><td><code>T1566</code> / <code>.001</code> / <code>.002</code></td><td>Inspect suspicious attachments, URLs, and redirects</td></tr>
-      <tr><td>Supply Chain Compromise: Compromise Software Supply Chain</td><td><code>T1195.002</code></td><td>SolarWinds Orion build-pipeline compromise (when supported by evidence)</td></tr>
-      <tr><td>Valid Accounts &amp; Password Spraying</td><td><code>T1078</code> / <code>T1110.003</code></td><td>Monitor cross-account auth failures and inactive/service accounts</td></tr>
-      <tr><td>Remote Services: RDP</td><td><code>T1021.001</code></td><td>Investigate unsolicited <code>.rdp</code> files and outbound TCP/3389</td></tr>
-      <tr><td>Steal Application Access Token / Web Session Cookie</td><td><code>T1528</code> / <code>T1539</code></td><td>Theft and reuse of application access tokens and session cookies</td></tr>
-      <tr><td>Account Manipulation: Device Registration</td><td><code>T1098.005</code></td><td>Unauthorized device enrollment in Entra ID / cloud tenants</td></tr>
-      <tr><td>Multi-Factor Authentication Request Generation</td><td><code>T1621</code></td><td>Repeated MFA push requests (MFA fatigue)</td></tr>
+      <tr><td>Phishing: Spearphishing Attachment</td><td><a href="https://attack.mitre.org/techniques/T1566/001/" target="_blank" rel="noopener"><code>T1566.001</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files/" target="_blank" rel="noopener">October 2024: signed RDP attachments</a>. Review attachment and connection telemetry.</td></tr>
+      <tr><td>Phishing: Spearphishing Link</td><td><a href="https://attack.mitre.org/techniques/T1566/002/" target="_blank" rel="noopener"><code>T1566.002</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/" target="_blank" rel="noopener">Storm-2372: device-code phishing lures</a>. Review suspicious links and authentication events.</td></tr>
+      <tr><td>Supply Chain Compromise: Compromise Software Supply Chain</td><td><a href="https://attack.mitre.org/techniques/T1195/002/" target="_blank" rel="noopener"><code>T1195.002</code></a></td><td><a href="https://attack.mitre.org/campaigns/C0024/" target="_blank" rel="noopener">SolarWinds Orion software build compromise</a>.</td></tr>
+      <tr><td>Valid Accounts: Cloud Accounts</td><td><a href="https://attack.mitre.org/techniques/T1078/004/" target="_blank" rel="noopener"><code>T1078.004</code></a></td><td><a href="https://media.defense.gov/2024/Feb/26/2003399756/-1/-1/0/CSA-SVR-ADAPT-TACTICS-FOR-INITIAL-CLOUD-ACCESS.PDF" target="_blank" rel="noopener">2024 SVR cloud access advisory</a>: compromised accounts used to access cloud services.</td></tr>
+      <tr><td>Password Spraying</td><td><a href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener"><code>T1110.003</code></a></td><td><a href="https://media.defense.gov/2024/Feb/26/2003399756/-1/-1/0/CSA-SVR-ADAPT-TACTICS-FOR-INITIAL-CLOUD-ACCESS.PDF" target="_blank" rel="noopener">2024 SVR cloud access advisory</a>: spraying against inactive and service accounts.</td></tr>
+      <tr><td>Drive-by Compromise (Enterprise)</td><td><a href="https://attack.mitre.org/techniques/T1189/" target="_blank" rel="noopener"><code>T1189</code></a></td><td><a href="https://aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29" target="_blank" rel="noopener">2025 watering-hole campaign</a>: compromised websites redirected visitors to a device-code phishing flow.</td></tr>
+      <tr><td>Drive-by Compromise (Mobile)</td><td><a href="https://attack.mitre.org/techniques/T1456/" target="_blank" rel="noopener"><code>T1456</code></a></td><td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Poisoned Source</a>: compromised websites delivered mobile-targeted payloads.</td></tr>
+      <tr><td>Exploitation for Client Execution (Mobile)</td><td><a href="https://attack.mitre.org/techniques/T1658/" target="_blank" rel="noopener"><code>T1658</code></a></td><td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Poisoned Source</a>: documented exploitation of iOS and Android client vulnerabilities. Enterprise counterpart: <a href="https://attack.mitre.org/techniques/T1203/" target="_blank" rel="noopener">T1203</a>; not assigned to mobile exploitation as a confirmed Enterprise technique.</td></tr>
+      <tr><td>Adversary-in-the-Middle</td><td><a href="https://attack.mitre.org/techniques/T1557/" target="_blank" rel="noopener"><code>T1557</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">CaptiveCrunch</a>: Microsoft reported manipulated network traffic and AiTM phishing infrastructure.</td></tr>
+      <tr><td>User Execution: Malicious Copy and Paste</td><td><a href="https://attack.mitre.org/techniques/T1204/004/" target="_blank" rel="noopener"><code>T1204.004</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">CaptiveCrunch</a>: ClickFix prompts involving manual paste-and-run instructions; the mapping applies to that specific behavior, not every lure.</td></tr>
+      <tr><td>Steal Application Access Token</td><td><a href="https://attack.mitre.org/techniques/T1528/" target="_blank" rel="noopener"><code>T1528</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/" target="_blank" rel="noopener">Storm-2372</a>: abuse of device-code authentication to obtain tokens.</td></tr>
+      <tr><td>Steal Web Session Cookie</td><td><a href="https://attack.mitre.org/techniques/T1539/" target="_blank" rel="noopener"><code>T1539</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">CaptiveCrunch</a>: ChocoShell targeted browser session cookies.</td></tr>
+      <tr><td>Account Manipulation: Device Registration</td><td><a href="https://attack.mitre.org/techniques/T1098/005/" target="_blank" rel="noopener"><code>T1098.005</code></a></td><td><a href="https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/" target="_blank" rel="noopener">Storm-2372</a>: registration of an actor-controlled Entra ID device.</td></tr>
+      <tr><td>Multi-Factor Authentication Request Generation</td><td><a href="https://attack.mitre.org/techniques/T1621/" target="_blank" rel="noopener"><code>T1621</code></a></td><td><a href="https://media.defense.gov/2024/Feb/26/2003399756/-1/-1/0/CSA-SVR-ADAPT-TACTICS-FOR-INITIAL-CLOUD-ACCESS.PDF" target="_blank" rel="noopener">2024 SVR cloud access advisory</a>: MFA fatigue described as an access technique; investigate repeated authentication prompts.</td></tr>
     </tbody>
   </table>
 </div>
-<p class="disclaimer"><strong>Mapping caveat:</strong> ATT&amp;CK technique mappings represent behaviors documented in specific campaigns or activity clusters. They should not be interpreted as evidence that every technique was used in every APT29 operation. Campaign-specific reporting and forensic evidence should take precedence over broad group-level associations.</p>
+<p class="disclaimer"><strong>Mapping caveat:</strong> ATT&amp;CK technique mappings represent behaviors documented in specific campaigns or activity clusters. They should not be interpreted as evidence that every technique was used in every APT29 operation. Campaign-specific reporting and forensic evidence should take precedence over broad group-level associations. This table distinguishes Enterprise from Mobile ATT&amp;CK. The delivery of an unsolicited <code>.rdp</code> attachment is mapped to <code>T1566.001</code>; <code>T1021.001</code> (Remote Desktop Protocol) is not assigned as confirmed lateral movement without evidence of that behavior.</p>
 
 <h2>06 — Indicator registry &amp; validation</h2>
-<p>Only indicators directly tied to primary reporting are listed below:</p>
+<p>The registry contains selected published indicators tied to primary reporting, not an exhaustive indicator feed or independently verified infrastructure inventory:</p>
 <div class="table-scroll indicator-registry">
   <table class="ledger-table">
     <thead>
@@ -104,7 +111,7 @@ window.ARTICLES = [
         <th>Indicator</th>
         <th>Type</th>
         <th>Campaign</th>
-        <th>First Seen</th>
+        <th>First Seen / Reporting Context</th>
         <th>Last Seen</th>
         <th>Confidence</th>
         <th>Source</th>
@@ -142,10 +149,130 @@ window.ARTICLES = [
         <td>Amazon AWS Security</td>
         <td>Historical</td>
       </tr>
+      <tr>
+        <td><code>ms365-device[.]com</code></td>
+        <td>Domain</td>
+        <td>CaptiveCrunch / device-code redirect</td>
+        <td>2026-07-23</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>cdn-gstat[.]com</code></td>
+        <td>Domain</td>
+        <td>CaptiveCrunch / redirect</td>
+        <td>2026-09-30</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>m365-owa[.]com</code></td>
+        <td>Domain</td>
+        <td>CaptiveCrunch / AiTM</td>
+        <td>2026-07-20</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>154.29.75[.]245</code></td>
+        <td>IPv4</td>
+        <td>CaptiveCrunch / campaign infrastructure</td>
+        <td>2026-09-29</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>213.145.86[.]112</code></td>
+        <td>IPv4</td>
+        <td>CaptiveCrunch / ChocoShell C2</td>
+        <td>2026-07-01</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code style="overflow-wrap:anywhere;white-space:normal">918fa52ae45ed60ba7cc8bdc99c3cbe9ab92e0375ec31fc05d0d4513be11c593</code></td>
+        <td>SHA-256</td>
+        <td>CaptiveCrunch / CornFlake</td>
+        <td>2026-07-03</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code style="overflow-wrap:anywhere;white-space:normal">be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c</code></td>
+        <td>SHA-256</td>
+        <td>CaptiveCrunch / ChocoShell</td>
+        <td>2026-07-10</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">Microsoft</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>static.flux-telemetry[.]com</code></td>
+        <td>Domain</td>
+        <td>Poisoned Source / payload delivery</td>
+        <td>Reported 2026-11-04</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Sekoia</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>109.104.106[.]107</code></td>
+        <td>IPv4</td>
+        <td>Poisoned Source / delivery host</td>
+        <td>Reported 2026-11-04</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Sekoia</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>ad.starx-net[.]com</code></td>
+        <td>Domain</td>
+        <td>Poisoned Source / exfiltration</td>
+        <td>Reported 2026-11-04</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Sekoia</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code>195.58.140[.]105</code></td>
+        <td>IPv4</td>
+        <td>Poisoned Source / exfiltration host</td>
+        <td>Reported 2026-11-04</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Sekoia</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
+      <tr>
+        <td><code style="overflow-wrap:anywhere;white-space:normal">387a7fb768db1350a9788d9704e7a72abe07152734e0ff026af72b417e36268c</code></td>
+        <td>SHA-256</td>
+        <td>Poisoned Source / AndroSnitch</td>
+        <td>Reported 2026-11-04</td>
+        <td>Not reported</td>
+        <td>Source-reported</td>
+        <td><a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits/" target="_blank" rel="noopener">Sekoia</a></td>
+        <td>Historical; current status unknown</td>
+      </tr>
     </tbody>
   </table>
 </div>
-<p class="disclaimer"><strong>IOC validation note:</strong> First/last-seen values are coarse campaign reporting periods, not independently verified first/last DNS observation dates. These indicators are historical, campaign-specific leads. Their appearance in previous reporting does not establish current malicious activity. Validate DNS history, passive DNS, registration records, sinkhole status, and internal telemetry before operational blocking or attribution. Each indicator should retain its original source and observation context.</p>
+<p class="disclaimer"><strong>IOC validation note:</strong> For older entries, first/last-seen values are approximate campaign reporting periods. Microsoft dates are the source's published first-seen dates; Sekoia entries show the report date rather than an inferred first-seen or domain-registration date. Last-seen dates are not invented when unavailable. Confidence refers to the documented campaign association, not current maliciousness; source-reported entries have not been independently validated. Sekoia assesses the overall Poisoned Source attribution to APT29 with moderate-to-high confidence. These indicators are historical, campaign-specific leads. Their appearance in previous reporting does not establish current malicious activity. Validate DNS history, passive DNS, registration records, sinkhole status, and internal telemetry before operational blocking or attribution. Each indicator should retain its original source and observation context.</p>
 
 <figure class="article-figure">
   <div class="figure-graphic-scroll" role="group" aria-label="Technical illustration: swipe horizontally on narrow screens">\n    <img class="figure-image-light" src="assets/images/apt29-identity-chain-light.svg?theme=mono-v3" alt="Author-created schematic connecting compromised sites or captive portals, fake verification prompts, device-code or OAuth authentication, and cloud session access." width="960" height="365" loading="lazy" decoding="async">\n    <img class="figure-image-dark" src="assets/images/apt29-identity-chain.svg?theme=mono-v3" alt="Author-created schematic connecting compromised sites or captive portals, fake verification prompts, device-code or OAuth authentication, and cloud session access." width="960" height="365" loading="lazy" decoding="async">\n  </div>
@@ -198,6 +325,7 @@ window.ARTICLES = [
   <li><strong>NSA, CISA, FBI &amp; NCSC — SVR Cyber Actors Adapt Tactics for Initial Cloud Access (AA24-057A, February 2024)</strong>. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-057a" target="_blank" rel="noopener">cisa.gov/news-events/cybersecurity-advisories/aa24-057a <span aria-hidden="true">↗</span></a></li>
   <li><strong>CISA — Emergency Directive 24-02</strong>. <a href="https://www.cisa.gov/news-events/directives/ed-24-02-mitigating-significant-risk-nation-state-compromise-microsoft-corporate-email-system" target="_blank" rel="noopener">cisa.gov/news-events/directives/ed-24-02 <span aria-hidden="true">↗</span></a></li>
   <li><strong>Microsoft Threat Intelligence — Midnight Blizzard Conducts Large-Scale Spear-Phishing Campaign Using RDP Files (October 2024)</strong>. <a href="https://www.microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files/" target="_blank" rel="noopener">microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files <span aria-hidden="true">↗</span></a></li>
+  <li><strong>Microsoft Threat Intelligence — Storm-2372 Conducts Device Code Phishing Campaign (February 2025; attribution updated July 31, 2026)</strong>. <a href="https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/" target="_blank" rel="noopener">Microsoft Security Blog</a></li>
   <li><strong>Microsoft Threat Intelligence — CaptiveCrunch: Midnight Blizzard Targets Travelers Worldwide (July 2026)</strong>. <a href="https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/" target="_blank" rel="noopener">microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft <span aria-hidden="true">↗</span></a></li>
   <li><strong>Amazon AWS Security — Amazon Disrupts Watering-Hole Campaign by Russia's APT29 (August 2025)</strong>. <a href="https://aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29" target="_blank" rel="noopener">aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29 <span aria-hidden="true">↗</span></a></li>
   <li><strong>Sekoia — Poisoned Source: APT29 Watering Holes Target Mobile Devices with N-Day Exploits (November 4, 2026)</strong>. <a href="https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits" target="_blank" rel="noopener">sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits <span aria-hidden="true">↗</span></a></li>
