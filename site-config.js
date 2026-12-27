@@ -22,7 +22,7 @@ window.SITE = {
   desk: [
     { label: "Deepening", text: "SOC Level 2 operations" },
     { label: "Practising", text: "Threat hunting, alert triage and incident investigation" },
-    { label: "Contributing", text: "ThreatLens — collaborative CTI and infrastructure hunting" }
+    { label: "Exploring", text: "Cyber threat intelligence and infrastructure hunting" }
   ],
 
   links: {
