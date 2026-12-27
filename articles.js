@@ -6,7 +6,7 @@ window.ARTICLES = [
     series: "Field Note 02",
     title: "APT29: Mapping a Persistent Cyber Espionage Operation",
     summary: "Evidence first, intelligence beyond indicators — mapping APT29 from early espionage and SolarWinds to 2024–2026 cloud identity, captive portal, and mobile watering-hole operations.",
-    tags: ["CTI", "APT29", "Cloud", "Detection"],
+    tags: ["CTI", "APT29", "Cloud"],
     date: "2026-12-26",
     body: `
 <div class="callout">
@@ -279,41 +279,17 @@ window.ARTICLES = [
   <figcaption>Figure 2 — Behavioral correlation model connecting compromised websites or captive portals, fake verification prompts, device-code or OAuth authentication, and subsequent cloud session access. Author-created illustrative diagram based on publicly documented attack patterns.</figcaption>
 </figure>
 
-<h2>07 — Detection engineering</h2>
-<p>For a SOC analyst, the goal is determining whether surrounding events form a suspicious behavioral sequence rather than chasing isolated alerts:</p>
-<ol class="steps">
-  <li><strong>Password spraying (Windows AD / Entra ID):</strong> In Windows environments, correlate Security Event IDs <code>4625</code> (failed logon) and <code>4624</code> (successful logon). For Entra ID, investigate Sign-in Logs and correlate failed authentication attempts across multiple accounts, source IPs, user agents, and subsequent successful logins. Pay particular attention to inactive, service, and privileged accounts.</li>
-  <li><strong>Suspicious RDP connections (Email Gateway / EDR / Firewall):</strong> Correlate unsolicited <code>.rdp</code> attachments with unexpected outbound TCP/3389 connections to unapproved public IP addresses. Investigate drive, clipboard, and device redirection settings where available.</li>
-  <li><strong>Device-code &amp; cloud identity abuse (Entra Sign-in / Audit / Conditional Access):</strong> Monitor unexpected device-code authentication, new device registration, suspicious OAuth consent, unusual token activity, and subsequent access to cloud resources from unfamiliar locations or infrastructure.</li>
-</ol>
-<p><strong>Illustrative identity correlation:</strong> Suppose an unexpected device-code sign-in is followed by unfamiliar device registration and cloud access from infrastructure not normally associated with the user. Correlate timestamps, sign-in method, user and device identifiers, Conditional Access outcomes and subsequent audit events before drawing a conclusion. This is a hunting hypothesis, not proof of an APT29 intrusion; validate each signal against legitimate tenant workflows.</p>
-
-<h3>Practical KQL example — Distributed password spraying in Entra ID</h3>
-<p>This Microsoft Sentinel KQL hunting example surfaces one-hour windows with failed sign-ins across multiple accounts from the same IP. It lists accounts with successes in that same window but does not prove that a success followed a failure or belonged to a spraying target. Validate ResultType values before production use:</p>
-<pre><code>SigninLogs
-| where TimeGenerated &gt; ago(4h)
-| summarize
-    FailedUsers = dcountif(UserPrincipalName, ResultType != "0"),
-    SuccessUsers = make_set_if(UserPrincipalName, ResultType == "0"),
-    TotalFails = countif(ResultType != "0"),
-    UserAgents = make_set(UserAgent, 5)
-    by IPAddress, bin(TimeGenerated, 1h)
-| where FailedUsers &gt;= 5 and TotalFails &gt;= 5
-| extend HasSuccessInWindow = array_length(SuccessUsers) &gt; 0
-| sort by HasSuccessInWindow desc, FailedUsers desc</code></pre>
-<p><strong>Hunting logic &amp; limitations:</strong> Grouping by <code>IPAddress</code> and <code>1h</code> highlights cross-account activity; this is not a validated production rule and it does not correlate by user agent or prove a later successful login. Nonzero <code>ResultType</code> includes outcomes other than bad passwords; refine tenant-specific error-code filters. Common false positives include corporate NAT/VPN egress gateways, shared proxy pools, and misconfigured scripts. <strong>SOC triage steps:</strong> Filter out verified corporate egress IPs, inspect whether <code>SuccessUsers</code> includes inactive or MFA-exempt accounts, and review subsequent Entra Audit logs for device registrations or token grants.</p>
-
-<h2>08 — Defensive assessment</h2>
+<h2>07 — Defensive assessment</h2>
 <div class="takeaways">
   <ul>
     <li><strong>Enforce phishing-resistant MFA</strong> on privileged and sensitive accounts, and remove MFA exceptions on inactive or service accounts.</li>
     <li><strong>Strengthen Conditional Access &amp; device enrollment:</strong> Restrict device-code flows and unmanaged device registration where not operationally required.</li>
     <li><strong>Secure remote access &amp; supply chains:</strong> Block or quarantine unsolicited <code>.rdp</code> attachments, monitor outbound TCP/3389, and validate third-party scripts and build pipelines.</li>
-    <li><strong>Centralize &amp; correlate telemetry:</strong> Bring identity, cloud audit, email, endpoint, and network logs into one SIEM and build behavioral detections around connected sequences.</li>
+    <li><strong>Centralize &amp; correlate telemetry:</strong> Bring identity, cloud audit, email, endpoint, and network logs into one SIEM and review related events together to better understand suspicious activity.</li>
   </ul>
 </div>
 
-<h2>09 — Intelligence verdict</h2>
+<h2>08 — Intelligence verdict</h2>
 <p>APT29 demonstrates why modern cybersecurity defense cannot rely on malware signatures and static indicators alone. Legitimate enterprise features — signed updates, cloud tokens, device-code flows, RDP files, and analytics scripts — repeatedly serve as operational pathways.</p>
 <p><strong>Defensive priorities:</strong> (1) Review unusual device-code sign-ins and device enrollment; (2) correlate identity events with subsequent cloud, endpoint and network activity; and (3) strengthen phishing-resistant MFA, Conditional Access and trusted third-party access based on operational risk.</p>
 <p><strong>Monitor identity. Investigate context. Connect the evidence.</strong></p>
