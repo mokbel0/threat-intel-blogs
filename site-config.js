@@ -13,16 +13,16 @@ window.SITE = {
 
   about: [
     "I'm Abdelrahman Mokbel, a cybersecurity undergraduate at the Egyptian Russian University (ERU), with a focus on Security Operations, Blue Team, and Cyber Threat Intelligence.",
-    "My practical experience includes a SOC Analyst internship at HakTrak Networks, where I worked on security monitoring, alert triage, incident investigation, OSINT, and threat intelligence. Alongside my training, I continue to develop my technical skills through hands-on security labs and independent research.",
+    "I completed a SOC Analyst internship at HakTrak Networks, where I worked on security monitoring, alert triage, incident investigation, OSINT, and threat intelligence. I am currently expanding my knowledge of SOC Level 2 operations and cyber threat intelligence, while learning more about threat hunting, infrastructure hunting, incident response, and malware analysis fundamentals.",
     "I also co-developed ThreatLens, a collaborative Threat Intelligence and Infrastructure Hunting project that integrates 15 intelligence providers. The platform helps analysts investigate indicators of compromise, enrich threat data, identify related infrastructure, and explore relationships between suspicious indicators.",
     "Through this research space, I document adversary techniques, investigate threat activity, and connect technical evidence to practical defensive insights. My approach is simple: separate evidence from assumptions, understand attacker behavior, and turn findings into actionable intelligence."
   ],
 
   // Real, current learning and project work — not invented publication promises.
   desk: [
-    { label: "Deepening", text: "SOC Level 2 operations" },
-    { label: "Practising", text: "Threat hunting, alert triage and incident investigation" },
-    { label: "Exploring", text: "Cyber threat intelligence and infrastructure hunting" }
+    { label: "Deepening", text: "SOC Level 2 operations and cyber threat intelligence" },
+    { label: "Developing", text: "Threat hunting, infrastructure hunting and incident response" },
+    { label: "Exploring", text: "Malware analysis fundamentals" }
   ],
 
   links: {
